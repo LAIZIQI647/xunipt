@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 虚拟平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .login-page {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            width: 900px;
+            display: flex;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .login-info {
+            flex: 1;
+            padding: 60px;
+            background: linear-gradient(135deg, #23a6d5, #23d5ab);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-info h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .login-info p {
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-list li i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .login-form {
+            flex: 1;
+            padding: 60px;
+            background: white;
+        }
+
+        .login-form h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: none;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            font-size: 20px;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #23a6d5;
+            background: white;
+            box-shadow: 0 0 8px rgba(35, 166, 213, 0.3);
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+        }
+
+        .forgot-password {
+            color: #23a6d5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #23a6d5, #23d5ab);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .other-login {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .other-login p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+
+        .wechat { background: #07C160; }
+        .qq { background: #12B7F5; }
+        .weibo { background: #E6162D; }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .register-link a {
+            color: #23a6d5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .error-message, .success-message {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            text-align: center;
+            display: none;
+        }
+
+        .error-message {
+            background: #ffe8e8;
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+        }
+
+        .success-message {
+            background: #e8f8e8;
+            color: #27ae60;
+            border: 1px solid #27ae60;
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                width: 95%;
+                margin: 20px;
+            }
+
+            .login-info, .login-form {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-container animate__animated animate__fadeIn">
+            <div class="login-info">
+                <h2>欢迎使用虚拟平台</h2>
+                <p>探索无限可能，体验前所未有的虚拟世界</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-vr-cardboard"></i> 沉浸式VR体验</li>
+                    <li><i class="fas fa-shield-alt"></i> 安全可靠的数据保护</li>
+                    <li><i class="fas fa-sync"></i> 实时同步与协作</li>
+                    <li><i class="fas fa-headset"></i> 24/7技术支持</li>
+                </ul>
+            </div>
+            <div class="login-form">
+                <h2>用户登录</h2>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="请输入用户名(admin)" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="请输入密码(123456)" required>
+                    </div>
+                    <div class="remember-forgot">
+                        <label class="remember-me">
+                            <input type="checkbox">
+                            <span>记住我</span>
+                        </label>
+                        <a href="#" class="forgot-password">忘记密码？</a>
+                    </div>
+                    <div id="errorMessage" class="error-message">用户名或密码错误</div>
+                    <div id="successMessage" class="success-message">登录成功！正在跳转...</div>
+                    <button type="submit" class="login-button">登 录</button>
+                    <div class="other-login">
+                        <p>其他登录方式</p>
+                        <div class="social-login">
+                            <div class="social-icon wechat"><i class="fab fa-weixin"></i></div>
+                            <div class="social-icon qq"><i class="fab fa-qq"></i></div>
+                            <div class="social-icon weibo"><i class="fab fa-weibo"></i></div>
+                        </div>
+                    </div>
+                    <div class="register-link">
+                        还没有账号？<a href="#">立即注册</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 保持原有的登录验证逻辑
+        const validUsers = [
+            { username: 'admin', password: '123456' },
+            { username: 'user1', password: 'password123' },
+            { username: 'test', password: 'test123' }
+        ];
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            
+            const isValid = validUsers.some(user => 
+                user.username === username && user.password === password
+            );
+            
+            if (isValid) {
+                errorMessage.style.display = 'none';
+                successMessage.style.display = 'block';
+                document.getElementById('username').disabled = true;
+                document.getElementById('password').disabled = true;
+                document.querySelector('button[type="submit"]').disabled = true;
+                
+                sessionStorage.setItem('isLoggedIn', 'true');
+                sessionStorage.setItem('username', username);
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            } else {
+                successMessage.style.display = 'none';
+                errorMessage.style.display = 'block';
+                document.getElementById('password').value = '';
+            }
+        });
+
+        // 添加社交登录点击事件
+        document.querySelectorAll('.social-icon').forEach(icon => {
+            icon.addEventListener('click', () => {
+                alert('社交登录功能即将上线，敬请期待！');
+            });
+        });
+    </script>
+</body>
+</html>

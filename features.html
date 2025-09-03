@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>功能特点 - 虚拟平台</title>
+    <link rel="stylesheet" href="css/beauty.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">虚拟平台</div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="features.html">功能特点</a></li>
+                <li><a href="partners.html">合作伙伴</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <script src="js/auth.js"></script>
+
+    <section id="features-hero" class="animate__animated animate__fadeIn">
+        <div class="container">
+            <h1>强大功能，助力创新</h1>
+            <p>探索我们的核心功能，体验前所未有的虚拟世界</p>
+            <div class="feature-categories">
+                <button class="category-btn active" data-category="all">全部</button>
+                <button class="category-btn" data-category="vr">VR体验</button>
+                <button class="category-btn" data-category="interaction">互动功能</button>
+                <button class="category-btn" data-category="platform">平台服务</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="features-grid">
+        <div class="container">
+            <div class="features-wrapper">
+                <!-- VR体验类 -->
+                <div class="feature-card vr animate__animated animate__fadeInUp">
+                    <div class="feature-icon">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <h3>4K超清画质</h3>
+                    <p>支持4K/8K超高清显示，提供极致视觉体验</p>
+                    <div class="feature-details">
+                        <ul>
+                            <li>高分辨率渲染</li>
+                            <li>HDR显示支持</li>
+                            <li>120Hz刷新率</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card interaction animate__animated animate__fadeInUp">
+                    <div class="feature-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h3>手势识别</h3>
+                    <p>精准的动作捕捉系统，实现自然交互</p>
+                    <div class="feature-details">
+                        <ul>
+                            <li>毫秒级响应</li>
+                            <li>多点触控支持</li>
+                            <li>智能动作识别</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card platform animate__animated animate__fadeInUp">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>云端存储</h3>
+                    <p>安全可靠的云端数据存储和同步</p>
+                    <div class="feature-details">
+                        <ul>
+                            <li>实时备份</li>
+                            <li>多设备同步</li>
+                            <li>加密保护</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="interactive-demo">
+        <div class="container">
+            <h2>互动演示</h2>
+            <div class="demo-container">
+                <div class="demo-preview">
+                    <div class="demo-screen">
+                        <img src="image\互动演示.jpg" alt="演示预览">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="demo-info">
+                    <h3>体验虚拟技术</h3>
+                    <p>通过互动演示，直观了解我们的核心功能</p>
+                    <button class="try-demo-btn">立即体验</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>版权所有 &copy; 2024 虚拟平台</p>
+    </footer>
+
+    <script>
+        // 分类筛选功能
+        document.querySelectorAll('.category-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // 移除所有按钮的active类
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // 为当前按钮添加active类
+                button.classList.add('active');
+                
+                const category = button.dataset.category;
+                const cards = document.querySelectorAll('.feature-card');
+                
+                cards.forEach(card => {
+                    if (category === 'all' || card.classList.contains(category)) {
+                        card.style.display = 'block';
+                        card.classList.add('animate__fadeInUp');
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 演示视频播放功能
+        document.querySelector('.try-demo-btn').addEventListener('click', () => {
+            alert('演示功能即将推出，敬请期待！');
+        });
+    </script>
+</body>
+</html>

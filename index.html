@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虚拟平台介绍</title>
+    <link rel="stylesheet" href="css/beauty.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">虚拟平台</div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="features.html">功能特点</a></li>
+                <li><a href="partners.html">合作伙伴</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <script src="js/auth.js"></script>
+
+    <section id="home">
+        <div class="particles-bg" id="particles-js"></div>
+        <div class="home-content">
+            <h1 class="animate__animated animate__fadeInDown">探索虚拟世界的无限可能</h1>
+            <p class="animate__animated animate__fadeInUp">打造沉浸式数字体验，引领虚拟技术创新</p>
+            <div class="cta-buttons animate__animated animate__fadeInUp">
+                <a href="#about" class="cta-primary">开启探索</a>
+                <a href="contact.html" class="cta-secondary">立即体验</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>关于我们</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>我们是领先的虚拟技术提供商，致力于为用户打造最优质的虚拟体验。通过先进的技术和创新的理念，我们为各行各业提供定制化的虚拟解决方案。</p>
+                    <ul class="about-features">
+                        <li>✓ 十年行业经验</li>
+                        <li>✓ 专业技术团队</li>
+                        <li>✓ 个性化定制服务</li>
+                        <li>✓ 7*24小时技术支持</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="image\关于我们.jpg" alt="关于我们">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="highlights">
+        <div class="container">
+            <h2>平台亮点</h2>
+            <div class="highlights-grid">
+                <div class="highlight-item">
+                    <div class="highlight-icon">🌟</div>
+                    <h3>高性能</h3>
+                    <p>采用最新技术架构，确保流畅的用户体验</p>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🔒</div>
+                    <h3>安全可靠</h3>
+                    <p>多重安全防护，保障数据安全</p>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🚀</div>
+                    <h3>快速部署</h3>
+                    <p>便捷的部署流程，快速上线</p>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">💡</div>
+                    <h3>创新设计</h3>
+                    <p>独特的用户界面，优秀的交互体验</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>1000+</h3>
+                    <p>活跃用户</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>合作伙伴</p>
+                </div>
+                <div class="stat-item">
+                    <h3>99.9%</h3>
+                    <p>运行稳定性</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>技术支持</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features-showcase">
+        <div class="container">
+            <h2>创新特色</h2>
+            <div class="features-carousel">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <h3>VR体验</h3>
+                    <p>超高清晰度的虚拟现实体验</p>
+                </div>
+                <!-- 添加更多特色项... -->
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>版权所有 &copy; 2024 虚拟平台</p>
+    </footer>
+
+    <script>
+        // 初始化particles.js
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80 },
+                color: { value: '#ffffff' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.5 },
+                size: { value: 3 },
+                move: { enable: true, speed: 6 }
+            }
+        });
+
+        // 添加滚动动画
+        document.addEventListener('scroll', function() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            elements.forEach(element => {
+                if (isElementInViewport(element)) {
+                    element.classList.add('animate__animated', 'animate__fadeInUp');
+                }
+            });
+        });
+
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= window.innerHeight &&
+                rect.right <= window.innerWidth
+            );
+        }
+    </script>
+</body>
+</html>
